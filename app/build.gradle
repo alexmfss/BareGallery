@@ -1,0 +1,8 @@
+plugins { id "com.android.application" }
+android {
+    namespace "me.baregallery"
+    signingConfigs { debug { storeFile file("debug.keystore") } }
+    compileSdk 34
+    defaultConfig { applicationId "me.baregallery"; minSdk 31; targetSdk 31; versionCode 1; versionName "1.0" }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
