@@ -16,6 +16,14 @@ public class ViewActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         pos = b != null ? b.getInt("pos") : getIntent().getIntExtra("pos", 0);
+        android.net.Uri uri = getIntent().getData();
+        if (uri != null) {
+            String type = getIntent().getType();
+            if (type == null) type = getContentResolver().getType(uri);
+            MainActivity.items.clear();
+            MainActivity.items.add(new MainActivity.Item(uri, type != null && type.startsWith("video/")));
+            pos = 0;
+        }
         if (pos >= MainActivity.items.size()) { finish(); return; }
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(0xFF000000);
